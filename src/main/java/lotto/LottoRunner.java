@@ -15,9 +15,7 @@ public class LottoRunner {
     public void run() {
         List<Lotto> lottos = purchaseLotto();
         List<Integer> winningNumbers = getWinningNumbers();
-        LottoValidator.validateWinningNumbers(winningNumbers);
         int bonusNumber = getBonusNumber();
-        LottoValidator.validateBonusNumber(bonusNumber);
     }
 
     private List<Lotto> purchaseLotto() {
@@ -35,7 +33,9 @@ public class LottoRunner {
         return ExecutionUtils.retryIfArgumentExceptionOccurred(() -> {
             ConsoleWriter.askWinningNumber();
             String winningNumberText = Console.readLine();
-            return InputParser.parseWinningNumber(winningNumberText);
+            List<Integer> winningNumbers = InputParser.parseWinningNumber(winningNumberText);
+            LottoValidator.validateWinningNumbers(winningNumbers);
+            return winningNumbers;
         });
     }
 
@@ -43,7 +43,9 @@ public class LottoRunner {
         return ExecutionUtils.retryIfArgumentExceptionOccurred(() -> {
             ConsoleWriter.askBonusNumber();
             String bonusNumberText = Console.readLine();
-            return InputParser.parseBonusNumber(bonusNumberText);
+            int bonusNumber = InputParser.parseBonusNumber(bonusNumberText);
+            LottoValidator.validateBonusNumber(bonusNumber);
+            return bonusNumber;
         });
     }
 }
