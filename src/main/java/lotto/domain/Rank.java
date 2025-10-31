@@ -1,0 +1,30 @@
+package lotto.domain;
+
+import java.util.Arrays;
+import java.util.Optional;
+
+public enum Rank {
+    FIRST(2_000_000_000, "6개 일치 (2,000,000,000원)", 6, false),
+    SECOND(30_000_000, "5개 일치, 보너스 볼 일치 (30,000,000원)", 5, true),
+    THIRD(1_500_000, "5개 일치 (1,500,000원)", 5, false),
+    FOURTH(50_000, "4개 일치 (50,000원)", 4, false),
+    FIFTH(5_000, "3개 일치 (5,000원)", 3, false);
+
+    private final int prize;
+    private final String description;
+    private final int matchCount;
+    private final boolean hasBonusNumberMatch;
+
+    Rank(int prize, String description, int matchCount, boolean hasBonusNumberMatch) {
+        this.prize = prize;
+        this.description = description;
+        this.matchCount = matchCount;
+        this.hasBonusNumberMatch = hasBonusNumberMatch;
+    }
+
+    public static Optional<Rank> findRank(int matchCount, boolean hasBonusNumberMatch) {
+        return Arrays.stream(Rank.values())
+                .filter(rank -> rank.matchCount == matchCount && rank.hasBonusNumberMatch == hasBonusNumberMatch)
+                .findAny();
+    }
+}
