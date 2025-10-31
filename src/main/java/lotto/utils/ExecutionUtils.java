@@ -4,8 +4,8 @@ import lotto.ConsoleWriter;
 
 import java.util.function.Supplier;
 
-public final class ExecuteUtils {
-    private ExecuteUtils() {}
+public final class ExecutionUtils {
+    private ExecutionUtils() {}
 
     public static <R> R retryIfArgumentExceptionOccurred(Supplier<R> supplier) {
         try {
