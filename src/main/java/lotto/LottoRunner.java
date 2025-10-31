@@ -1,9 +1,7 @@
 package lotto;
 
 import camp.nextstep.edu.missionutils.Console;
-import lotto.domain.BonusNumber;
 import lotto.domain.Lotto;
-import lotto.domain.WinningNumber;
 import lotto.service.LottoGenerateService;
 import lotto.service.LottoPurchaseService;
 import lotto.utils.ExecutionUtils;
@@ -16,8 +14,10 @@ public class LottoRunner {
 
     public void run() {
         List<Lotto> lottos = purchaseLotto();
-        WinningNumber winningNumber = getWinningNumber();
-        BonusNumber bonusNumber = getBonusNumber();
+        List<Integer> winningNumbers = getWinningNumbers();
+        LottoValidator.validateWinningNumbers(winningNumbers);
+        int bonusNumber = getBonusNumber();
+        LottoValidator.validateBonusNumber(bonusNumber);
     }
 
     private List<Lotto> purchaseLotto() {
@@ -31,21 +31,19 @@ public class LottoRunner {
         return lottos;
     }
 
-    private WinningNumber getWinningNumber() {
+    private List<Integer> getWinningNumbers() {
         return ExecutionUtils.retryIfArgumentExceptionOccurred(() -> {
             ConsoleWriter.askWinningNumber();
             String winningNumberText = Console.readLine();
-            List<Integer> numbers = InputParser.parseWinningNumber(winningNumberText);
-            return new WinningNumber(numbers);
+            return InputParser.parseWinningNumber(winningNumberText);
         });
     }
 
-    private BonusNumber getBonusNumber() {
+    private int getBonusNumber() {
         return ExecutionUtils.retryIfArgumentExceptionOccurred(() -> {
             ConsoleWriter.askBonusNumber();
             String bonusNumberText = Console.readLine();
-            int number = InputParser.parseBonusNumber(bonusNumberText);
-            return new BonusNumber(number);
+            return InputParser.parseBonusNumber(bonusNumberText);
         });
     }
 }

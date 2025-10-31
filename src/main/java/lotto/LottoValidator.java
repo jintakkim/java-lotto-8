@@ -5,12 +5,12 @@ import java.util.List;
 public final class LottoValidator {
     private LottoValidator() {}
 
-    public static void validateLottoNumber(List<Integer> numbers) {
+    public static void validateLottoNumbers(List<Integer> numbers) {
         validateLottoSize(numbers);
         numbers.forEach(LottoValidator::validateNumberInRange);
     }
 
-    public static void validateWinningNumber(List<Integer> numbers) {
+    public static void validateWinningNumbers(List<Integer> numbers) {
         validateLottoSize(numbers);
         numbers.forEach(LottoValidator::validateNumberInRange);
     }

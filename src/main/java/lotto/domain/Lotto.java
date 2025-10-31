@@ -10,10 +10,10 @@ public class Lotto {
 
     public Lotto(List<Integer> numbers) {
         validate(numbers);
-        this.numbers = NumberUtils.sort(numbers);
+        this.numbers = NumberUtils.sort(numbers); //오름차순 정렬
     }
 
     private void validate(List<Integer> numbers) {
-        LottoValidator.validateLottoNumber(numbers);
+        LottoValidator.validateLottoNumbers(numbers);
     }
 }
