@@ -4,7 +4,7 @@ import camp.nextstep.edu.missionutils.Console;
 import lotto.domain.Lotto;
 import lotto.service.LottoGenerateService;
 import lotto.service.LottoPurchaseService;
-import lotto.utils.ExecuteUtils;
+import lotto.utils.ExecutionUtils;
 
 import java.util.List;
 
@@ -19,14 +19,10 @@ public class LottoRunner {
     }
 
     private List<Lotto> purchaseLotto() {
-        return ExecuteUtils.retryIfArgumentExceptionOccurred(() -> {
+        return ExecutionUtils.retryIfArgumentExceptionOccurred(() -> {
             String moneyToPurchaseText = Console.readLine();
-            try {
-                int moneyToPurchase = Integer.parseInt(moneyToPurchaseText);
-                return lottoPurchaseService.purchase(moneyToPurchase);
-            } catch (NumberFormatException e) {
-                throw new IllegalArgumentException("[ERROR] 입력 값은 숫자여야 합니다.");
-            }
+            int moneyToPurchase = InputParser.parsePurchaseAmount(moneyToPurchaseText);
+            return lottoPurchaseService.purchase(moneyToPurchase);
         });
     }
 }
