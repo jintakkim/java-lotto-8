@@ -12,7 +12,6 @@ public final class InputParser {
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("[ERROR] 구매 금액 입력 값은 숫자여야 합니다.");
         }
-
     }
 
     public static List<Integer> parseWinningNumber(String winningNumberText) {
