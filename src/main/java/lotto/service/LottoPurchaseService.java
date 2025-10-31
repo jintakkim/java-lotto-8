@@ -1,6 +1,6 @@
 package lotto.service;
 
-import lotto.Lotto;
+import lotto.domain.Lotto;
 
 import java.util.List;
 
@@ -14,10 +14,14 @@ public class LottoPurchaseService {
     }
 
     public List<Lotto> purchase(int money) {
+        validatePurchaseCondition(money);
+        int amount = getPurchaseAmount(money);
+        return lottoGenerateService.generateLottos(amount);
+    }
+
+    private static void validatePurchaseCondition(int money) {
         validateMinimumPurchaseAmount(money);
         validateDivisibleByLottoPrice(money);
-        int count = getPurchaseAmount(money);
-        return lottoGenerateService.generateLottos(count);
     }
 
     private static void validateDivisibleByLottoPrice(int money) {
