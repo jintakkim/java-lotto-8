@@ -9,7 +9,7 @@ import java.util.List;
 
 public final class ConsoleWriter {
     private static final String ASK_INPUT_MONEY_TEMPLATE = "구입금액을 입력해 주세요.";
-    private static final String PURCHASED_AMOUNT_TEMPLATE = "%d 개를 구매했습니다.";
+    private static final String PURCHASED_AMOUNT_TEMPLATE = "%d개를 구매했습니다.";
     private static final String ASK_WINNING_NUMBER_TEMPLATE = "당첨 번호를 입력해 주세요.";
     private static final String ASK_BONUS_NUMBER_TEMPLATE = "보너스 번호를 입력해 주세요.";
     private static final String LOTTO_RESULT_HEADER_TEMPLATE = "당첨 통계\n---";
