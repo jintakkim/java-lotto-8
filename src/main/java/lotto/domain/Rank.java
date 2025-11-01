@@ -24,7 +24,10 @@ public enum Rank {
 
     public static Optional<Rank> findRank(int matchCount, boolean hasBonusNumberMatch) {
         return Arrays.stream(Rank.values())
-                .filter(rank -> rank.matchCount == matchCount && rank.hasBonusNumberMatch == hasBonusNumberMatch)
+                .filter(rank -> {
+                    if(matchCount == 5) return rank.matchCount == matchCount && rank.hasBonusNumberMatch == hasBonusNumberMatch;
+                    else return rank.matchCount == matchCount;
+                })
                 .findAny();
     }
 
