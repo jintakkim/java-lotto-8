@@ -4,8 +4,8 @@ import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 public class LottoPurchaseServiceTest {
-    private LottoGenerateService lottoGenerateService = new LottoGenerateService();
-    private LottoPurchaseService lottoPurchaseService = new LottoPurchaseService(lottoGenerateService);
+    private final LottoGenerateService lottoGenerateService = new LottoGenerateService();
+    private final LottoPurchaseService lottoPurchaseService = new LottoPurchaseService(lottoGenerateService);
 
     @Test
     void 로또_구매_금액이_로또_가격_단위가_아니면_예외가_발생한다() {
