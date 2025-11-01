@@ -19,12 +19,9 @@ public class LottoRunner {
 
     public void run() {
         List<Lotto> lottos = purchaseLotto();
-        ConsoleWriter.printNewLine();
         WinningLotto winningLotto = readWinningLotto();
-        ConsoleWriter.printNewLine();
         BonusNumber bonusNumber = readBonusNumber(winningLotto);
         Console.close();
-        ConsoleWriter.printNewLine();
         LottoResult result = lottoCalculateService.summingLottoResult(lottos, winningLotto, bonusNumber);
         ConsoleWriter.printLottoResult(result);
     }
@@ -36,7 +33,6 @@ public class LottoRunner {
             int moneyToPurchase = InputParser.parsePurchaseAmount(moneyToPurchaseText);
             return lottoPurchaseService.purchase(moneyToPurchase);
         });
-        ConsoleWriter.printNewLine();
         ConsoleWriter.printPurchasedLottos(lottos);
         return lottos;
     }

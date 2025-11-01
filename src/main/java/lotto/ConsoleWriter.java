@@ -8,12 +8,12 @@ import java.util.Arrays;
 import java.util.List;
 
 public final class ConsoleWriter {
-    private static final String LINE_SEPARATOR = System.lineSeparator();
+    private static final String LINE_SEPARATOR = System.lineSeparator(); // 가독성을 위한 줄바꿈
     private static final String ASK_INPUT_MONEY_TEMPLATE = "구입금액을 입력해 주세요.";
-    private static final String PURCHASED_AMOUNT_TEMPLATE = "%d개를 구매했습니다.";
-    private static final String ASK_WINNING_NUMBER_TEMPLATE = "당첨 번호를 입력해 주세요.";
-    private static final String ASK_BONUS_NUMBER_TEMPLATE = "보너스 번호를 입력해 주세요.";
-    private static final String LOTTO_RESULT_HEADER_TEMPLATE = "당첨 통계" + LINE_SEPARATOR + "---";
+    private static final String PURCHASED_AMOUNT_TEMPLATE = LINE_SEPARATOR + "%d개를 구매했습니다.";
+    private static final String ASK_WINNING_NUMBER_TEMPLATE = LINE_SEPARATOR + "당첨 번호를 입력해 주세요.";
+    private static final String ASK_BONUS_NUMBER_TEMPLATE = LINE_SEPARATOR + "보너스 번호를 입력해 주세요.";
+    private static final String LOTTO_RESULT_HEADER_TEMPLATE = LINE_SEPARATOR + "당첨 통계" + LINE_SEPARATOR + "---";
     private static final String LOTTO_RESULT_RANK_TEMPLATE = "%s - %d개";
     private static final String LOTTO_PROFIT_RATE_TEMPLATE = "총 수익률은 %.1f%%입니다.";
 
@@ -43,10 +43,6 @@ public final class ConsoleWriter {
             print(String.format(LOTTO_RESULT_RANK_TEMPLATE, rank.getDescription(), winningCount));
         });
         print(String.format(LOTTO_PROFIT_RATE_TEMPLATE, lottoResult.profitRate()));
-    }
-
-    public static void printNewLine() {
-        print("");
     }
 
     public static void printException(Exception e) {
