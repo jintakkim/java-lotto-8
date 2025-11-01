@@ -4,6 +4,8 @@ import camp.nextstep.edu.missionutils.Console;
 import lotto.domain.BonusNumber;
 import lotto.domain.Lotto;
 import lotto.domain.WinningLotto;
+import lotto.dto.LottoResult;
+import lotto.service.LottoCalculateService;
 import lotto.service.LottoGenerateService;
 import lotto.service.LottoPurchaseService;
 import lotto.utils.ExecutionUtils;
@@ -13,11 +15,14 @@ import java.util.List;
 public class LottoRunner {
     private final LottoGenerateService lottoGenerateService = new LottoGenerateService();
     private final LottoPurchaseService lottoPurchaseService = new LottoPurchaseService(lottoGenerateService);
+    private final LottoCalculateService lottoCalculateService = new LottoCalculateService();
 
     public void run() {
         List<Lotto> lottos = purchaseLotto();
         WinningLotto winningLotto = readWinningLotto();
         BonusNumber bonusNumber = readBonusNumber(winningLotto);
+        LottoResult result = lottoCalculateService.summingLottoResult(lottos, winningLotto, bonusNumber);
+        ConsoleWriter.printLottoResult(result);
     }
 
     private List<Lotto> purchaseLotto() {
