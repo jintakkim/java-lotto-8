@@ -13,7 +13,7 @@ public final class ConsoleWriter {
     private static final String ASK_WINNING_NUMBER_TEMPLATE = "당첨 번호를 입력해 주세요.";
     private static final String ASK_BONUS_NUMBER_TEMPLATE = "보너스 번호를 입력해 주세요.";
     private static final String LOTTO_RESULT_HEADER_TEMPLATE = "당첨 통계\n---";
-    private static final String LOTTO_RESULT_RANK_TEMPLATE = "%s = %d개";
+    private static final String LOTTO_RESULT_RANK_TEMPLATE = "%s - %d개";
     private static final String LOTTO_PROFIT_RATE_TEMPLATE = "총 수익률은 %.1f%%입니다.";
 
     private ConsoleWriter() {}
