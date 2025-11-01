@@ -12,7 +12,7 @@ public final class ExecutionUtils {
             return supplier.get();
         } catch (IllegalArgumentException e) {
             ConsoleWriter.printException(e);
-            return supplier.get();
+            return retryIfArgumentExceptionOccurred(supplier);
         }
     }
 }
