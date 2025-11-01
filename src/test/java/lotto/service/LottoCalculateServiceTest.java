@@ -14,6 +14,7 @@ import java.util.List;
 
 public class LottoCalculateServiceTest {
     private final LottoCalculateService lottoCalculateService = new LottoCalculateService();
+    
     @Test
     void 알맞은_수익률을_반환해야_한다() {
         List<Lotto> lottos = List.of(new Lotto(List.of(1,2,3,4,5,6)), new Lotto(List.of(6,5,4,3,2,1)));
@@ -36,7 +37,9 @@ public class LottoCalculateServiceTest {
         LottoResult result = lottoCalculateService.summingLottoResult(lottos, winningLotto, bonusNumber);
 
         Assertions.assertThat(result.earnedRanks())
-                .hasSize(2)
-                .containsExactly(Rank.SECOND, Rank.FIRST);
+                .containsOnly(
+                        Assertions.entry(Rank.FIRST, 1),
+                        Assertions.entry(Rank.SECOND, 1)
+                );
     }
 }
