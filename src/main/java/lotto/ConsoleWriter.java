@@ -41,6 +41,10 @@ public final class ConsoleWriter {
         print(String.format(LOTTO_PROFIT_RATE_TEMPLATE, lottoResult.profitRate()));
     }
 
+    public static void printNewLine() {
+        print("");
+    }
+
     public static void printException(Exception e) {
         print(e.getMessage());
     }
