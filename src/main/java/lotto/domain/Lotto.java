@@ -55,4 +55,9 @@ public class Lotto {
                     String.format("[ERROR] %d개의 숫자는 모두 달라야 합니다.", LOTTO_LENGTH)
             );
     }
+
+    @Override
+    public String toString() {
+        return numbers.toString();
+    }
 }

@@ -37,6 +37,7 @@ public class LottoRunner {
             return lottoPurchaseService.purchase(moneyToPurchase);
         });
         ConsoleWriter.printPurchasedAmount(lottos.size());
+        ConsoleWriter.printPurchasedLottos(lottos);
         return lottos;
     }
 

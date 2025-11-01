@@ -1,9 +1,11 @@
 package lotto;
 
+import lotto.domain.Lotto;
 import lotto.domain.Rank;
 import lotto.dto.LottoResult;
 
 import java.util.Arrays;
+import java.util.List;
 
 public final class ConsoleWriter {
     private static final String ASK_INPUT_MONEY_TEMPLATE = "구입금액을 입력해 주세요.";
@@ -22,6 +24,10 @@ public final class ConsoleWriter {
 
     public static void printPurchasedAmount(int purchasedAmount) {
         print(String.format(PURCHASED_AMOUNT_TEMPLATE, purchasedAmount));
+    }
+
+    public static void printPurchasedLottos(List<Lotto> lottos) {
+        lottos.forEach(lotto -> print(lotto.toString()));
     }
 
     public static void askWinningNumber() {
