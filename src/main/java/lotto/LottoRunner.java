@@ -23,6 +23,7 @@ public class LottoRunner {
         WinningLotto winningLotto = readWinningLotto();
         ConsoleWriter.printNewLine();
         BonusNumber bonusNumber = readBonusNumber(winningLotto);
+        Console.close();
         ConsoleWriter.printNewLine();
         LottoResult result = lottoCalculateService.summingLottoResult(lottos, winningLotto, bonusNumber);
         ConsoleWriter.printLottoResult(result);
