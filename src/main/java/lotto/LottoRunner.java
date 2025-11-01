@@ -36,7 +36,7 @@ public class LottoRunner {
             int moneyToPurchase = InputParser.parsePurchaseAmount(moneyToPurchaseText);
             return lottoPurchaseService.purchase(moneyToPurchase);
         });
-        ConsoleWriter.printPurchasedAmount(lottos.size());
+        ConsoleWriter.printNewLine();
         ConsoleWriter.printPurchasedLottos(lottos);
         return lottos;
     }
