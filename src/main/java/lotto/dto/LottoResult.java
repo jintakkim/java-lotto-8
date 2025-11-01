@@ -2,10 +2,10 @@ package lotto.dto;
 
 import lotto.domain.Rank;
 
-import java.util.List;
+import java.util.Map;
 
 public record LottoResult(
-        List<Rank> earnedRanks,
+        Map<Rank, Integer> earnedRanks,
         double profitRate
 ) {
 }
