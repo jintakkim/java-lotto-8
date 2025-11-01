@@ -19,8 +19,11 @@ public class LottoRunner {
 
     public void run() {
         List<Lotto> lottos = purchaseLotto();
+        ConsoleWriter.printNewLine();
         WinningLotto winningLotto = readWinningLotto();
+        ConsoleWriter.printNewLine();
         BonusNumber bonusNumber = readBonusNumber(winningLotto);
+        ConsoleWriter.printNewLine();
         LottoResult result = lottoCalculateService.summingLottoResult(lottos, winningLotto, bonusNumber);
         ConsoleWriter.printLottoResult(result);
     }
