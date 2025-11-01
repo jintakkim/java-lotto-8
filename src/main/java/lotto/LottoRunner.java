@@ -14,8 +14,8 @@ public class LottoRunner {
 
     public void run() {
         List<Lotto> lottos = purchaseLotto();
-        List<Integer> winningNumbers = getWinningNumbers();
-        int bonusNumber = getBonusNumber();
+        List<Integer> winningNumbers = readWinningNumbers();
+        int bonusNumber = readBonusNumber();
     }
 
     private List<Lotto> purchaseLotto() {
@@ -29,7 +29,7 @@ public class LottoRunner {
         return lottos;
     }
 
-    private List<Integer> getWinningNumbers() {
+    private List<Integer> readWinningNumbers() {
         return ExecutionUtils.retryIfArgumentExceptionOccurred(() -> {
             ConsoleWriter.askWinningNumber();
             String winningNumberText = Console.readLine();
@@ -39,7 +39,7 @@ public class LottoRunner {
         });
     }
 
-    private int getBonusNumber() {
+    private int readBonusNumber() {
         return ExecutionUtils.retryIfArgumentExceptionOccurred(() -> {
             ConsoleWriter.askBonusNumber();
             String bonusNumberText = Console.readLine();
