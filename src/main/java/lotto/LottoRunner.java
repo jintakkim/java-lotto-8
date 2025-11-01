@@ -30,9 +30,9 @@ public class LottoRunner {
     private List<Lotto> purchaseLotto() {
         return ExecutionUtils.retryIfArgumentExceptionOccurred(() -> {
             ConsoleWriter.askInputMoney();
-            String moneyToPurchaseText = Console.readLine();
-            int moneyToPurchase = InputParser.parsePurchaseAmount(moneyToPurchaseText);
-            return lottoPurchaseService.purchase(moneyToPurchase);
+            String budgetText = Console.readLine();
+            int budget = InputParser.parsePurchaseAmount(budgetText);
+            return lottoPurchaseService.purchase(budget);
         });
     }
 
