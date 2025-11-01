@@ -6,6 +6,8 @@ import java.util.List;
 public final class InputParser {
     private static final String DELIMITER = ",";
 
+    private InputParser() {}
+
     public static int parsePurchaseAmount(String purchaseAmountText) {
         try {
             return Integer.parseInt(purchaseAmountText);
