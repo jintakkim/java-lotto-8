@@ -39,7 +39,15 @@ public class LottoValidatorTest {
     @Test
     void 범위를_벗어난_숫자가_보너스_숫자로_오면_예외가_발생한다() {
         Assertions.assertThatThrownBy(
-                () -> LottoValidator.validateBonusNumber(OUT_OF_RANGE_NUMBER)
+                () -> LottoValidator.validateBonusNumber(OUT_OF_RANGE_NUMBER, List.of(1, 2, 3, 4, 5, 6))
+        ).isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void 보너스_넘버가_당첨_넘버와_중복될_경우_예외가_발생한다() {
+        int duplicateNumber = 20;
+        Assertions.assertThatThrownBy(
+                () -> LottoValidator.validateBonusNumber(duplicateNumber, List.of(1, 2, 3, duplicateNumber, 5, 6))
         ).isInstanceOf(IllegalArgumentException.class);
     }
 }
