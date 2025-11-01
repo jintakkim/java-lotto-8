@@ -1,25 +1,27 @@
 package lotto.service;
 
 import lotto.LottoConstants;
+import lotto.domain.BonusNumber;
 import lotto.domain.Lotto;
 import lotto.domain.Rank;
+import lotto.domain.WinningLotto;
 import lotto.dto.LottoResult;
 
 import java.util.List;
 import java.util.Optional;
 
 public class LottoCalculateService {
-    public LottoResult summingLottoResult(List<Lotto> lottos, List<Integer> winningNumbers, int bonusNumber) {
+    public LottoResult summingLottoResult(List<Lotto> lottos, WinningLotto winningLotto, BonusNumber bonusNumber) {
         List<Rank> earnedRanks = lottos.stream()
-                .map(lotto -> calculateRank(lotto, winningNumbers, bonusNumber))
+                .map(lotto -> calculateRank(lotto, winningLotto, bonusNumber))
                 .filter(Optional::isPresent)
                 .map(Optional::get)
                 .toList();
         return new LottoResult(earnedRanks, calculateProfitRate(lottos.size(), earnedRanks));
     }
 
-    private Optional<Rank> calculateRank(Lotto lotto, List<Integer> winningNumbers, int bonusNumber) {
-        int matchCount = lotto.countWinningNumbersMatches(winningNumbers);
+    private Optional<Rank> calculateRank(Lotto lotto, WinningLotto winningLotto, BonusNumber bonusNumber) {
+        int matchCount = lotto.countWinningLottoMatches(winningLotto);
         boolean hasBonusMatch = lotto.hasBonusNumberMatch(bonusNumber);
         return Rank.findRank(matchCount, hasBonusMatch);
     }
